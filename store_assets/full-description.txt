@@ -1,0 +1,19 @@
+FamilyFlow is a private parent-controlled routine planner for families who want structure without accounts, cloud sync, school platforms, ads, subscriptions, or tracking.
+
+Create children, activity goals, chores, weekly routines, program templates, reports, exports, and optional local reminders. The main feature is the Smart Planner. Enter a goal such as 3 hours of reading this week by Friday, choose allowed days and time preferences, and FamilyFlow creates editable smart scheduling suggestions using a local planning engine.
+
+Everything stays on the device. FamilyFlow does not require internet permission, does not use a backend, and does not collect or transmit personal data.
+
+Core features:
+
+- Today Board for the current family plan
+- Children with nicknames, notes, and color tags
+- Smart Planner with editable preview schedules
+- Chores with due dates, priority, and optional reminders
+- Weekly Board with day cards and child filters
+- Reports, text summaries, CSV exports, and JSON backup
+- Program templates for school week, weekend, reading, chores, screen time balance, Ramadan, and custom routines
+- Optional local app lock using Android device screen lock
+- Optional local notifications for reminders
+
+FamilyFlow is an organization tool. It does not provide medical, legal, educational, therapeutic, behavioral monitoring, child tracking, or professional advice.

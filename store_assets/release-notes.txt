@@ -1,0 +1,9 @@
+FamilyFlow 1.0.0
+
+- Launch version for Android
+- Today Board, Smart Planner, Weekly Board, Chores, Reports, Settings, Children, and Program Templates
+- Local-only planning engine with editable schedule preview
+- Optional Android local reminders
+- Optional device app lock
+- JSON backup, text summaries, and CSV exports
+- No account, no backend, no ads, no subscriptions, no tracking, and no internet permission

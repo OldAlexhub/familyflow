@@ -1,0 +1,8 @@
+01-dashboard.png - Today Board shows the family routine plan for the day.
+02-smart-planner.png - Smart Planner turns goals into editable weekly blocks.
+03-weekly-board.png - Weekly Board organizes blocks by day and child.
+04-chores.png - Chores keep practical household tasks visible.
+05-reports-settings.png - Reports and Settings support exports, backups, privacy, reminders, and app lock.
+06-extra.png - Children profiles use nicknames, colors, and local notes.
+07-extra.png - Program templates prefill routine planning.
+08-extra.png - Preview schedules can be approved, moved, edited, or regenerated.
