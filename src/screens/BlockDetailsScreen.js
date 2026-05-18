@@ -6,6 +6,8 @@ import {DashboardHeader} from '../components/DashboardHeader';
 import {Card} from '../components/Card';
 import {AppButton} from '../components/AppButton';
 import {TextField} from '../components/TextField';
+import {DateField} from '../components/DateField';
+import {BackButton} from '../components/BackButton';
 import {ChildPill} from '../components/ListCards';
 import {useAppStore} from '../store/AppStore';
 import {colors, typography} from '../theme/theme';
@@ -19,6 +21,7 @@ export const BlockDetailsScreen = ({navigation, route}) => {
   if (!block) {
     return (
       <ScreenContainer>
+        <BackButton />
         <DashboardHeader title="Block details" subtitle="This schedule block could not be found." />
         <Card>
           <Text style={styles.muted}>The block may have been deleted or the local data may have changed.</Text>
@@ -48,6 +51,7 @@ export const BlockDetailsScreen = ({navigation, route}) => {
 
   return (
     <ScreenContainer>
+      <BackButton />
       <DashboardHeader title="Block details" subtitle="Open, edit, complete, skip, move, or delete a planned routine block." />
 
       <Card style={styles.card}>
@@ -60,7 +64,7 @@ export const BlockDetailsScreen = ({navigation, route}) => {
 
       <Card style={styles.card}>
         <TextField label="Title" value={draft.title} onChangeText={title => setDraft({...draft, title})} />
-        <TextField label="Date" value={draft.date} onChangeText={date => setDraft({...draft, date})} />
+        <DateField label="Date" value={draft.date} onChangeText={date => setDraft({...draft, date})} />
         <View style={styles.twoColumns}>
           <TextField label="Start time" value={draft.startTime} onChangeText={startTime => setDraft({...draft, startTime})} />
           <TextField label="End time" value={draft.endTime} onChangeText={endTime => setDraft({...draft, endTime})} />

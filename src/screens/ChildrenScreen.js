@@ -6,6 +6,7 @@ import {DashboardHeader} from '../components/DashboardHeader';
 import {Card} from '../components/Card';
 import {TextField} from '../components/TextField';
 import {AppButton} from '../components/AppButton';
+import {BackButton} from '../components/BackButton';
 import {ColorSwatches} from '../components/Chips';
 import {EmptyState} from '../components/EmptyState';
 import {useAppStore} from '../store/AppStore';
@@ -83,6 +84,7 @@ export const ChildrenScreen = () => {
 
   return (
     <ScreenContainer>
+      <BackButton />
       <DashboardHeader
         title="Children"
         subtitle="Create simple private profiles with nicknames, colors, and parent notes. No child accounts or photos are used."

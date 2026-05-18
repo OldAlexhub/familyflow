@@ -6,6 +6,8 @@ import {DashboardHeader} from '../components/DashboardHeader';
 import {Card} from '../components/Card';
 import {AppButton} from '../components/AppButton';
 import {TextField} from '../components/TextField';
+import {DateField} from '../components/DateField';
+import {BackButton} from '../components/BackButton';
 import {useAppStore} from '../store/AppStore';
 import {colors, typography} from '../theme/theme';
 import {createPlanFromGoal, summarizePlan} from '../logic/smartPlanner';
@@ -58,6 +60,7 @@ export const PlannerPreviewScreen = ({navigation, route}) => {
 
   return (
     <ScreenContainer>
+      <BackButton />
       <DashboardHeader
         title="Preview Schedule"
         subtitle="Review smart scheduling suggestions before they become active reminders and routine blocks."
@@ -114,7 +117,7 @@ export const PlannerPreviewScreen = ({navigation, route}) => {
       {editing ? (
         <Card style={styles.editor}>
           <Text style={typography.h3}>Edit block</Text>
-          <TextField label="Date" value={editing.date} onChangeText={date => updateBlock(editing.id, {date})} />
+          <DateField label="Date" value={editing.date} onChangeText={date => updateBlock(editing.id, {date})} />
           <View style={styles.twoColumns}>
             <TextField
               label="Start time"

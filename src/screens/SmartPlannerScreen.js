@@ -5,6 +5,7 @@ import {ScreenContainer} from '../components/ScreenContainer';
 import {DashboardHeader} from '../components/DashboardHeader';
 import {Card} from '../components/Card';
 import {TextField} from '../components/TextField';
+import {DateField} from '../components/DateField';
 import {Chips} from '../components/Chips';
 import {AppButton} from '../components/AppButton';
 import {EmptyState} from '../components/EmptyState';
@@ -147,8 +148,8 @@ export const SmartPlannerScreen = ({navigation, route}) => {
         <Chips options={GOAL_PERIODS} value={goal.goalPeriod} onChange={goalPeriod => update({goalPeriod})} />
 
         <View style={styles.twoColumns}>
-          <TextField label="Start date" value={goal.startDate} onChangeText={startDate => update({startDate})} />
-          <TextField label="Due date" value={goal.dueDate} onChangeText={dueDate => update({dueDate})} />
+          <DateField label="Start date" value={goal.startDate} onChangeText={startDate => update({startDate})} />
+          <DateField label="Due date" value={goal.dueDate} onChangeText={dueDate => update({dueDate})} />
         </View>
 
         <Text style={styles.label}>Allowed days of week</Text>

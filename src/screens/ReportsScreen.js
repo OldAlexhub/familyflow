@@ -5,6 +5,7 @@ import {ScreenContainer} from '../components/ScreenContainer';
 import {DashboardHeader} from '../components/DashboardHeader';
 import {Card} from '../components/Card';
 import {AppButton} from '../components/AppButton';
+import {BackButton} from '../components/BackButton';
 import {Chips} from '../components/Chips';
 import {useAppStore} from '../store/AppStore';
 import {colors, typography} from '../theme/theme';
@@ -30,6 +31,7 @@ export const ReportsScreen = () => {
 
   return (
     <ScreenContainer>
+      <BackButton />
       <DashboardHeader
         title="Reports"
         subtitle="Local summaries for planning, printing, CSV export, and JSON backup. Nothing is uploaded."

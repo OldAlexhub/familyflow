@@ -29,6 +29,8 @@ const CATEGORY_AFFINITY = {
   Custom: 'Afternoon',
 };
 
+const DEFAULT_GAP_MINUTES = 15;
+
 export const createId = prefix =>
   `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
 
@@ -147,7 +149,9 @@ const slotPeriod = startTime => {
 
 const sameDateBlocks = (date, blocks) => blocks.filter(block => block.date === date && block.status !== 'skipped');
 
-export const detectConflicts = (candidateBlock, existingBlocks = []) => {
+const planningGapMinutes = settings => clampNumber(settings?.plannerGapMinutes, DEFAULT_GAP_MINUTES, 0, 60);
+
+export const detectConflicts = (candidateBlock, existingBlocks = [], gapMinutes = 0) => {
   if (!candidateBlock || !candidateBlock.date || !candidateBlock.startTime || !candidateBlock.endTime) {
     return true;
   }
@@ -168,7 +172,8 @@ export const detectConflicts = (candidateBlock, existingBlocks = []) => {
     if (blockStart === null || blockEnd === null) {
       return false;
     }
-    return start < blockEnd && end > blockStart;
+    const gap = Math.max(0, Number(gapMinutes) || 0);
+    return start < blockEnd + gap && end > blockStart - gap;
   });
 };
 
@@ -265,6 +270,13 @@ export const scoreCandidateSlot = (slot, goal, existingBlocks = [], child = {}, 
     if (blockStart === null || blockEnd === null) {
       return;
     }
+    const nearestGap = Math.min(Math.abs(start - blockEnd), Math.abs(blockStart - start));
+    if (nearestGap < 45) {
+      score -= 7;
+    }
+    if (nearestGap < 30) {
+      score -= 12;
+    }
     if (goal.difficulty === 'Hard' && block.difficulty === 'Hard') {
       if (Math.abs(start - blockEnd) <= 15 || Math.abs(blockStart - start) <= 15) {
         score -= 28;
@@ -323,6 +335,7 @@ export const splitGoalIntoBlocks = (totalMinutes, preferredBlock, minBlock, maxB
 
 const availableCapacityForGoal = (goal, validDays, existingBlocks, settings) => {
   const max = clampNumber(goal.maxBlockMinutes, 60, 1, 240);
+  const gap = planningGapMinutes(settings);
   const slots = generateCandidateSlots(
     validDays,
     goal.preferredTimeWindow,
@@ -339,7 +352,7 @@ const availableCapacityForGoal = (goal, validDays, existingBlocks, settings) => 
       endTime: minutesToTime((timeToMinutes(slot.startTime) || 0) + max),
       childId: goal.childId,
     };
-    if (!detectConflicts(candidate, [...existingBlocks, ...used])) {
+    if (!detectConflicts(candidate, [...existingBlocks, ...used], gap)) {
       capacity += max;
       used.push(candidate);
     }
@@ -403,6 +416,7 @@ export const createPlanFromGoal = (goal, children = [], existingBlocks = [], set
   }
 
   const totalMinutes = convertGoalToMinutes(goal);
+  const gap = planningGapMinutes(settings);
   const minBlock = String(child.ageRange || '').includes('3-5')
     ? Math.min(Number(goal.minBlockMinutes) || 15, 15)
     : Number(goal.minBlockMinutes) || 15;
@@ -448,7 +462,7 @@ export const createPlanFromGoal = (goal, children = [], existingBlocks = [], set
           createdAt: new Date().toISOString(),
           updatedAt: new Date().toISOString(),
         };
-        const conflicts = detectConflicts(candidate, [...existingBlocks, ...placed]);
+        const conflicts = detectConflicts(candidate, [...existingBlocks, ...placed], gap);
         const dayLoad = sameDateBlocks(slot.date, [...existingBlocks, ...placed]).length;
         const spreadPenalty = dayLoad * 12;
         const sequenceBonus = validDays.length > 1 ? (index % validDays.length === validDays.indexOf(slot.date) ? 6 : 0) : 0;

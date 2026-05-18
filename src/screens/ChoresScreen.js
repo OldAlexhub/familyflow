@@ -5,6 +5,7 @@ import {ScreenContainer} from '../components/ScreenContainer';
 import {DashboardHeader} from '../components/DashboardHeader';
 import {Card} from '../components/Card';
 import {TextField} from '../components/TextField';
+import {DateField} from '../components/DateField';
 import {Chips} from '../components/Chips';
 import {AppButton} from '../components/AppButton';
 import {EmptyState} from '../components/EmptyState';
@@ -112,7 +113,7 @@ export const ChoresScreen = ({navigation, route}) => {
         <Text style={styles.label}>Frequency</Text>
         <Chips options={FREQUENCIES} value={form.frequency} onChange={frequency => setForm({...form, frequency})} />
         <View style={styles.twoColumns}>
-          <TextField label="Due date" value={form.dueDate} onChangeText={dueDate => setForm({...form, dueDate})} />
+          <DateField label="Due date" value={form.dueDate} onChangeText={dueDate => setForm({...form, dueDate})} />
           <TextField label="Due time optional" value={form.dueTime} onChangeText={dueTime => setForm({...form, dueTime})} />
         </View>
         <Text style={styles.label}>Priority</Text>

@@ -5,6 +5,7 @@ import {ScreenContainer} from '../components/ScreenContainer';
 import {DashboardHeader} from '../components/DashboardHeader';
 import {Card} from '../components/Card';
 import {AppButton} from '../components/AppButton';
+import {BackButton} from '../components/BackButton';
 import {TextField} from '../components/TextField';
 import {Chips} from '../components/Chips';
 import {useAppStore} from '../store/AppStore';
@@ -44,6 +45,7 @@ export const ProgramTemplatesScreen = ({navigation}) => {
 
   return (
     <ScreenContainer>
+      <BackButton />
       <DashboardHeader
         title="Programs"
         subtitle="Reusable parent templates prefill Smart Planner fields. Version 1 keeps programs simple and editable."
